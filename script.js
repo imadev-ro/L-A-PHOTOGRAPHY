@@ -851,41 +851,61 @@ function closeServicePopup(popup) {
 
 });
 
-/* Navigare Despre mine - handler independent de celelalte functionalitati */
+/* Navigare si evidentierea paginii/sectiunii active */
 (() => {
-    const activateAbout = (show) => {
-        document.body.classList.toggle("about-active", show);
-        if (show) {
-            window.scrollTo({ top: 0, behavior: "smooth" });
+    const navLinks = Array.from(document.querySelectorAll(".navigation a"));
+
+    const setActiveLink = (href) => {
+        navLinks.forEach(link => {
+            const active = link.getAttribute("href") === href;
+            link.classList.toggle("active", active);
+            if (active) {
+                link.setAttribute("aria-current", "page");
+            } else {
+                link.removeAttribute("aria-current");
+            }
+        });
+    };
+
+    const syncNavigation = () => {
+        const hash = window.location.hash;
+        const isAbout = hash === "#about";
+        document.body.classList.toggle("about-active", isAbout);
+
+        if (isAbout) {
+            setActiveLink("#about");
+        } else if (hash === "#services") {
+            setActiveLink("#services");
+        } else if (hash === "#contact") {
+            setActiveLink("#contact");
+        } else {
+            setActiveLink("index.html");
         }
     };
 
-    // Suporta si accesarea directa a adresei site.ro/#about.
-    activateAbout(window.location.hash === "#about");
+    syncNavigation();
 
-    // Delegare: butonul functioneaza chiar daca alte scripturi au erori.
-    document.addEventListener("click", (event) => {
-        const link = event.target.closest('.navigation a[href="#about"]');
-        if (link) {
+    document.addEventListener("click", event => {
+        const link = event.target.closest(".navigation a");
+        if (!link) return;
+
+        const href = link.getAttribute("href");
+        if (href === "#about") {
             event.preventDefault();
             if (window.location.hash !== "#about") {
                 history.pushState(null, "", "#about");
             }
-            activateAbout(true);
-            return;
+            syncNavigation();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        } else if (href === "index.html") {
+            document.body.classList.remove("about-active");
+            setActiveLink("index.html");
+        } else {
+            document.body.classList.remove("about-active");
+            setActiveLink(href);
         }
-
-        const otherNavLink = event.target.closest(".navigation a");
-        if (otherNavLink) {
-            activateAbout(false);
-        }
     });
 
-    window.addEventListener("hashchange", () => {
-        activateAbout(window.location.hash === "#about");
-    });
-
-    window.addEventListener("popstate", () => {
-        activateAbout(window.location.hash === "#about");
-    });
+    window.addEventListener("hashchange", syncNavigation);
+    window.addEventListener("popstate", syncNavigation);
 })();
