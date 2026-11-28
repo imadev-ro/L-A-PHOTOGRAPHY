@@ -3080,10 +3080,7 @@ a:focus-visible {
         linear-gradient(135deg, #171d20 0%, #20292c 100%);
 }
 body.about-active .main-banner,
-body.about-active .services,
-body.about-active .footer-line,
-body.about-active .footer,
-body.about-active .footer-bottom-line {
+body.about-active .services {
     display: none !important;
 }
 body.about-active .about-section {
@@ -3222,4 +3219,67 @@ body.about-active .site-shell {
     .about-pillars { grid-template-columns: 1fr; gap: 12px; margin: 22px 0; }
     .about-pillar { padding: 16px 14px; }
     .about-copy .about-signature { font-size: 16px; }
+}
+
+
+/* FIX: sectiunea Despre mine este o pagina separata in cadrul site-ului */
+body.about-active .site-shell {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 100vh;
+    min-height: 100svh;
+}
+body.about-active .header {
+    flex: 0 0 68px;
+}
+body.about-active .about-section {
+    display: block !important;
+    flex: 1 0 auto;
+    min-height: calc(100vh - 68px);
+    min-height: calc(100svh - 68px);
+}
+body.about-active .main-banner,
+body.about-active .services {
+    display: none !important;
+}
+
+
+/* Ajustari finale pentru pagina Despre mine */
+body.about-active .site-shell {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 100vh;
+    min-height: 100svh;
+}
+
+/* Pastreaza headerul identic ca in pagina Acasa. */
+body.about-active .header {
+    display: flex !important;
+    flex: 0 0 68px !important;
+    width: 100%;
+    height: 68px !important;
+    min-height: 68px !important;
+    box-sizing: border-box;
+}
+
+/* Continutul ocupa spatiul ramas, fara sa impinga footerul inutil. */
+body.about-active .about-section {
+    display: block !important;
+    flex: 1 0 auto;
+    min-height: calc(100svh - 140px);
+    box-sizing: border-box;
+}
+
+/* Footerul si liniile aurii raman vizibile si pe pagina Despre mine. */
+body.about-active .footer-line,
+body.about-active .footer-bottom-line {
+    display: block !important;
+    flex: 0 0 4px;
+    width: 100%;
+    height: 4px;
+}
+body.about-active .footer {
+    display: grid !important;
+    flex: 0 0 auto;
+    width: 100%;
 }
