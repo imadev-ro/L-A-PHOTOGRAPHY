@@ -851,20 +851,41 @@ function closeServicePopup(popup) {
 
 });
 
-
-/* Navigare intre pagina principala si sectiunea Despre mine */
-document.addEventListener("DOMContentLoaded", () => {
-    const syncAboutPage = () => {
-        document.body.classList.toggle("about-active", window.location.hash === "#about");
+/* Navigare Despre mine - handler independent de celelalte functionalitati */
+(() => {
+    const activateAbout = (show) => {
+        document.body.classList.toggle("about-active", show);
+        if (show) {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
     };
-    syncAboutPage();
-    window.addEventListener("hashchange", syncAboutPage);
 
-    document.querySelectorAll(".navigation a").forEach(link => {
-        link.addEventListener("click", () => {
-            if (link.getAttribute("href") !== "#about") {
-                document.body.classList.remove("about-active");
+    // Suporta si accesarea directa a adresei site.ro/#about.
+    activateAbout(window.location.hash === "#about");
+
+    // Delegare: butonul functioneaza chiar daca alte scripturi au erori.
+    document.addEventListener("click", (event) => {
+        const link = event.target.closest('.navigation a[href="#about"]');
+        if (link) {
+            event.preventDefault();
+            if (window.location.hash !== "#about") {
+                history.pushState(null, "", "#about");
             }
-        });
+            activateAbout(true);
+            return;
+        }
+
+        const otherNavLink = event.target.closest(".navigation a");
+        if (otherNavLink) {
+            activateAbout(false);
+        }
     });
-});
+
+    window.addEventListener("hashchange", () => {
+        activateAbout(window.location.hash === "#about");
+    });
+
+    window.addEventListener("popstate", () => {
+        activateAbout(window.location.hash === "#about");
+    });
+})();
