@@ -850,3 +850,21 @@ function closeServicePopup(popup) {
     }
 
 });
+
+
+/* Navigare intre pagina principala si sectiunea Despre mine */
+document.addEventListener("DOMContentLoaded", () => {
+    const syncAboutPage = () => {
+        document.body.classList.toggle("about-active", window.location.hash === "#about");
+    };
+    syncAboutPage();
+    window.addEventListener("hashchange", syncAboutPage);
+
+    document.querySelectorAll(".navigation a").forEach(link => {
+        link.addEventListener("click", () => {
+            if (link.getAttribute("href") !== "#about") {
+                document.body.classList.remove("about-active");
+            }
+        });
+    });
+});
