@@ -3283,3 +3283,25 @@ body.about-active .footer {
     flex: 0 0 auto;
     width: 100%;
 }
+
+
+/* Indicator vizibil pentru pagina/sectiunea selectata din meniu */
+.navigation a {
+    padding: 9px 0;
+}
+.navigation a.active {
+    color: #d7b96f !important;
+}
+.navigation a.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 1px;
+    height: 2px;
+    background: #c5a45e;
+}
+.navigation a:focus-visible {
+    outline: 1px solid #c5a45e;
+    outline-offset: 5px;
+}
